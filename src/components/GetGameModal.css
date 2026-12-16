@@ -1,0 +1,48 @@
+.gmodal {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(23, 32, 58, .62);
+  display: grid; place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.gmodal__card {
+  position: relative;
+  width: min(780px, 100%);
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: center;
+  background: var(--paper);
+  border: var(--edge); border-radius: 26px; box-shadow: 10px 10px 0 var(--ink);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+}
+.gmodal__art {
+  background: var(--galah); border: var(--edge); border-radius: 18px;
+  padding: 2.2rem .5rem 2.8rem; overflow: hidden;
+}
+.gmodal__info h2 { font-size: var(--t-xl); margin-bottom: .3rem; }
+.gmodal__price { font-family: var(--display); font-size: 2.2rem; margin: 0; color: var(--gum); }
+.gmodal__afterpay { font-size: var(--t-sm); margin: 0 0 .6rem; }
+.gmodal__deliver { font-weight: 700; margin-bottom: 1.3rem; }
+.gmodal__row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
+.gmodal__more { display: inline-block; margin-top: 1.2rem; font-weight: 700; font-size: var(--t-sm); }
+.gmodal__close {
+  position: absolute; top: -16px; right: -16px;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--wattle); border: var(--edge); cursor: pointer;
+  transition: transform .2s;
+}
+.gmodal__close:hover { transform: rotate(90deg); }
+
+@media (max-width: 640px) {
+  .gmodal__card { grid-template-columns: 1fr; margin-top: 1.5rem; }
+  .gmodal__close { top: -14px; right: 8px; }
+  .gmodal__art { padding: 1.6rem .5rem 2.2rem; }
+}
+
+.toast-zone { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 120; width: max-content; max-width: calc(100% - 2rem); }
+.toast {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: var(--ink); color: var(--paper);
+  border: var(--edge); border-radius: 16px; box-shadow: 5px 5px 0 var(--wattle);
+  padding: .9rem 1.2rem; font-weight: 700;
+}
+.toast a { color: var(--wattle); }

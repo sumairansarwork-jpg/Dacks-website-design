@@ -1,0 +1,84 @@
+.gbox {
+  --w: 380px;
+  --d: 72px;
+  position: relative;
+  width: var(--w); height: var(--w);
+  perspective: 1400px;
+  margin-inline: auto;
+}
+.gbox--md { --w: 300px; --d: 58px; }
+.gbox--sm { --w: 210px; --d: 40px; }
+
+.gbox__cube {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.gbox__face {
+  position: absolute; border: 3px solid var(--ink);
+  backface-visibility: hidden;
+}
+.gbox__front, .gbox__back { width: var(--w); height: var(--w); }
+.gbox__front {
+  transform: translateZ(calc(var(--d) / 2));
+  background: var(--wattle);
+  overflow: hidden;
+  border-radius: 6px;
+  padding: calc(var(--w) * .08);
+  display: flex; flex-direction: column;
+  color: var(--ink);
+}
+.gbox__back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: var(--gum); }
+.gbox__right, .gbox__left { width: var(--d); height: var(--w); left: calc(50% - var(--d) / 2); }
+.gbox__right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background: var(--gum); color: var(--wattle);
+  display: grid; place-items: center;
+}
+.gbox__right span {
+  writing-mode: vertical-rl; font-family: var(--display);
+  font-size: calc(var(--d) * .34); white-space: nowrap; letter-spacing: .02em;
+}
+.gbox__left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); background: var(--gum); }
+.gbox__top, .gbox__bottom { width: var(--w); height: var(--d); top: calc(50% - var(--d) / 2); background: #0b3d30; }
+.gbox__top { transform: rotateX(90deg) translateZ(calc(var(--w) / 2)); }
+.gbox__bottom { transform: rotateX(-90deg) translateZ(calc(var(--w) / 2)); }
+
+.gbox__stripes {
+  position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 0deg at 110% 110%, rgba(255,255,255,.22) 0 6deg, transparent 6deg 12deg);
+  pointer-events: none;
+}
+.gbox__logo { position: relative; font-size: calc(var(--w) * .135) !important; color: var(--ink); }
+.gbox__logo .logo__on { box-shadow: 3px 3px 0 var(--ink); border-width: 3px; }
+.gbox__sub {
+  position: relative; margin: auto 0 0; max-width: 11ch;
+  font-weight: 800; font-size: calc(var(--w) * .045); line-height: 1.15;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 8px;
+  padding: .35em .5em;
+}
+.gbox__koala { position: absolute; width: 42%; right: -4%; bottom: -3%; }
+.gbox__age {
+  position: absolute; right: 7%; top: 7%;
+  font-family: var(--display); font-size: calc(var(--w) * .05);
+  background: var(--flag); color: #fff; border: 2.5px solid var(--ink);
+  border-radius: 50%; width: 2.6em; height: 2.6em; display: grid; place-items: center;
+  transform: rotate(-12deg);
+}
+.gbox__glare {
+  position: absolute; top: -20%; width: 40%; height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: translateX(-50%) rotate(18deg);
+  pointer-events: none; mix-blend-mode: soft-light;
+}
+.gbox__shadow {
+  position: absolute; left: 8%; right: 4%; bottom: -14%; height: 16%;
+  background: radial-gradient(closest-side, rgba(23,32,58,.32), transparent);
+  filter: blur(4px);
+  z-index: -1;
+}
+
+@media (max-width: 520px) {
+  .gbox--lg { --w: min(76vw, 300px); --d: 56px; }
+  .gbox--md { --w: min(70vw, 260px); --d: 48px; }
+}
